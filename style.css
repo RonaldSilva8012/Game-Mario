@@ -1,0 +1,109 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+.game-bord {
+    width: 100%;
+    height: 500px;
+    border-bottom: 15px solid green;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(#87CEEB, #E0F6FF);
+}
+
+.pipe {
+    position: absolute;
+    bottom: -5px;
+    width: 80px;
+   animation: pipe-animation 1.5s infinite linear;
+}
+
+.tartaruga {
+    position: absolute;
+    bottom: 180px;
+    width: 80px;
+    right: -80px; /* posição inicial fora da tela */
+    display: none; /* só aparece quando o movimento começar */
+}
+
+.mario {
+    width: 150px;
+    position: absolute;
+    bottom: 0;
+}
+
+.jump{
+animation: jump 500ms ease-out; /*animação do mario pulando, ease-out = vai pular e depois vai cair suavemente*/
+}
+
+.nuvem {
+width: 30%;
+position: absolute; /* Adicionei position: absolute para poder posicionar */
+animation: nuvem-animation 5s infinite linear;    
+}
+
+footer {
+    background-color: var(--preto);
+    color: var(--branc);
+    padding: 1%;
+    text-align: left;
+    font-weight: bold;
+    
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+
+@keyframes pipe-animation {
+from {
+right: -80px;  /*animação do cano*/
+}
+to {
+right: 100%;
+}
+}
+
+@keyframes jump {
+0% {
+bottom: 0;  /*animação do mario pulando*/
+}
+40% {
+bottom: 180px; /*A lógica funciona como se em % sendo 0% o inicio e 100% o fim, ou seja varia entre 0 e 40 subindo 50 e 60 se mantém no alto é 60 a 100 caindo */
+}
+
+50% {
+bottom: 180px;
+}
+
+60% {
+bottom: 180px;
+}
+
+100% {
+bottom: 0;
+}
+}
+
+@keyframes nuvem-animation {
+from {
+right: -30%;
+}
+to {
+right: 100%;
+}
+}
+
+@keyframes tartaruga-animation {
+    from {
+    right: -80px;  /*animação do cano*/
+    }
+    to {
+    right: 100%;
+    }
+    }
